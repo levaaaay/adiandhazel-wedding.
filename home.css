@@ -561,7 +561,6 @@ body {
 /* --- DRESS CODE SECTION --- */
 .dresscode-section {
     background-color: #ebe7df;  
-    padding: 80px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1123,7 +1122,7 @@ body {
     
     .dresscode-section {
         /* Gives more breathing room on the sides */
-        padding: 50px 20px; 
+        background-color: #ebe7df;
     }
 
     .dresscode-title-img {
@@ -1180,8 +1179,8 @@ body {
     
     .dresscode-section {
         /* Remove padding so the image goes edge-to-edge if needed */
-        padding: 40px 0; 
-        background-color: transparent; /* Let the image's background show */
+        background-color: #ebe7df;
+
     }
 
     /* Hide the complicated desktop HTML */
