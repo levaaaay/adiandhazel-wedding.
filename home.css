@@ -1,0 +1,1302 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Great+Vibes&display=swap');
+
+section {
+    scroll-margin-top: 90px; /* Adjust this number if your navbar is taller/shorter */
+}
+
+/* Hide mobile elements on desktop by default */
+.mobile-map-timeline-wrapper {
+    display: none;
+}
+
+/* Hide mobile dress code image on desktop */
+.mobile-dresscode-img {
+    display: none;
+}
+/* Hide the mobile gift text on desktop */
+.mobile-gifts-text {
+    display: none;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Hide the mobile FAQ image on desktop */
+.mobile-faq-img {
+    display: none;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden; /* This forces the page to never be wider than the screen */
+}
+
+body {
+    background-color: #f8f5ef;
+}
+
+/* --- NAVIGATION --- */
+.navbar {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999; 
+    background-color: #ebe7df; 
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); 
+    padding: 10px 50px; 
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    
+    /* ADD THIS LINE: Makes the slide smooth */
+    transition: transform 0.4s ease-in-out; 
+}
+
+/* ADD THIS NEW CLASS: Hides the navbar off the top of the screen */
+.navbar.nav-hidden {
+    transform: translateY(-100%);
+}
+
+/* Style for the Left Side Brand Container */
+.nav-brand a {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column; /* Stacks the name and "wedding" vertically */
+    align-items: center;    /* Centers the text */
+    line-height: 1.1;       /* Brings the two lines closer together */
+    margin-left: 3vw;
+}
+
+/* The Main "Adi & Hazel" Text */
+.brand-name {
+    color: #b33a3a; 
+    font-family: 'Cinzel', serif; 
+    font-size: 18px;        /* Slightly larger */
+    font-weight: 800;       /* MUCH bolder */
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* The Small "wedding" Subtitle */
+.brand-subtitle {
+    color: #b33a3a;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;        /* Small text */
+    font-weight: 600;       /* Semi-bold */
+    letter-spacing: 6px;    /* Wide spacing looks elegant for small text */
+    text-transform: lowercase; /* Keeps it lowercase like you requested */
+    margin-top: 2px;
+}
+
+/* Style for the Right Side Links */
+.nav-links a {
+    color: #b33a3a; 
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;       /* Changed from default to Bold */
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: opacity 0.3s ease;
+}
+
+/* Style for the Right Side Links */
+.nav-links {
+    display: flex;
+    gap: 40px; /* Space between Home, Details, RSVP */
+    margin-right: 10vw;
+}
+
+
+
+/* Optional: Make the links fade slightly when you hover over them */
+.nav-links a:hover {
+    opacity: 0.5;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+
+/* --- HERO SECTION --- */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh; 
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; 
+    align-items: center;
+    text-align: center;
+    color: white;
+    overflow: hidden; 
+    padding-bottom: 5vh;
+    
+    /* Added a dark gradient at the bottom to ensure text is readable */
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 40%);
+    z-index: 1;
+}
+
+/* 1. THE BLURRED BACKGROUND */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -10%; left: -10%; right: -10%; bottom: -10%; /* Stretch to hide edge artifacts */
+    
+    background-image: url("images/homepage-bg.png");
+    background-size: cover;
+    background-position: center;
+    
+    /* CHANGED: Increased blur to 40px, removed the heavy darkening, added slight opacity */
+    filter: blur(20px) brightness(0.5); 
+    opacity: 0.95;
+    
+    z-index: -2; /* Put behind everything */
+}
+
+/* 2. THE MAIN CLEAR IMAGE */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    
+    background-image: url("images/homepage-bg.png");
+    background-size: contain; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    
+    /* CHANGED: Added a subtle drop shadow to soften the edge of the image */
+    filter: drop-shadow(0px 0px 20px rgba(0, 0, 0, 0.5));
+    
+    z-index: -1; /* Put just behind the text, but above the blur */
+}
+
+.monogram {
+    width: 100px;
+    height: auto;
+    margin-bottom: 20vw;
+}
+
+/* --- CANVA TEXT IMAGES --- */
+
+/* This applies to all the text images you import */
+.canva-text {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%; /* Prevents them from being wider than the screen */
+    height: auto;    /* Keeps the image proportions correct */
+    
+    /* If the images are hard to read against the dark trees, 
+       you can add a subtle drop shadow to the IMAGE itself */
+    filter: drop-shadow(1px 1px 8px rgba(0, 0, 0, 0.6));
+}
+
+.eyebrow-img {
+    width: 28vw; /* Adjust this to match the size in Canva */
+    margin-bottom: -3vw;
+}
+
+.names-img {
+    width: 55%; /* Takes up 80% of the screen width */
+    margin-bottom: -1vw;
+}
+
+.details-img {
+    width: 30vw; 
+    margin-bottom: 2vw;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .hero {
+        background-position: center 60%; /* Adjust for tall phone screens */
+    }
+    .names {
+        font-size: 55px;
+    }
+    .date-time, .venue {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+}
+
+/* Add EB Garamond to your Google Fonts import at the very top of the file! */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap');
+
+/* --- WELCOME SECTION --- */
+.welcome-section {
+    background-color: #ebe7df; /* The soft beige background color */
+    padding: 60px 20px 80px;   
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Floral Borders */
+.floral-border {
+    width: 90%; 
+    margin-bottom: -5vw;
+}
+
+.floral-border img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.floral-border:last-child {
+    margin-top: -7.5vw;
+    margin-bottom: 0;
+}
+
+/* --- CANVA TEXT IMAGES --- */
+.welcome-image-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    margin: 20px 0;
+    gap: 30px; /* Creates space between the paragraph and the signature if they are separate images */
+}
+
+.canva-text-img {
+    width: 80%; /* Makes the text image scale perfectly with the screen */
+    height: auto;
+    display: block;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .welcome-section {
+        padding: 40px 15px;
+    }
+    
+    .welcome-image-container {
+        gap: 20px; /* Slightly smaller gap on phones */
+    }
+
+    .canva-sig-img {
+        width: 160px; /* Make signature slightly smaller on phones */
+    }
+}
+
+/* --- COUNTDOWN SECTION --- */
+.countdown-section {
+    /* Replace with your actual background image path */
+    background-image: url('images/countdown-bg.png'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Creates a nice parallax scrolling effect */
+    min-height: 80vh; /* Takes up most of the screen height */
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+/* The Frosted Glass Box */
+.countdown-box {
+    background: rgba(255, 255, 255, 0.1); /* Very transparent white */
+    backdrop-filter: blur(1px); /* The frosted glass blur */
+    -webkit-backdrop-filter: blur(12px); /* For Safari support */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle border */
+    border-radius: 20px;
+    padding: 50px 40px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 1000px; /* Prevents it from getting too wide */
+}
+
+/* Canva Title Image */
+.countdown-title-img {
+    width: 100%;
+    height: auto;
+    margin-bottom: -1vw;
+    /* Optional: drop shadow to make text pop */
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+}
+
+.countdown-date {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 3vw;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* The Timer */
+/* The Timer Container */
+.timer-container {
+    display: flex;
+    justify-content: center;
+    /* Changed from 'center' to 'flex-start' so the colons align with the top of the numbers */
+    align-items: flex-start; 
+    gap: 15px; /* Reduced the gap slightly to make room for the colons */
+}
+
+/* The Colons */
+.colon {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(40px, 6vw, 75px); 
+    font-weight: 400;
+    line-height: 1; 
+    color: white;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+    padding: 0 5px; 
+    
+    /* ADD THIS LINE */
+    margin-top: -0.4vw; /* Adjust this number to float it up or down */
+}
+
+/* --- MOBILE RESPONSIVENESS UPDATE --- */
+@media (max-width: 768px) {
+    .timer-container {
+        gap: 8px; /* Tighter gap on phones */
+    }
+    
+    .colon {
+        padding: 0 2px;
+    }
+}
+
+.timer-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timer-number {
+    font-family: 'Cinzel', serif; /* Elegant font for numbers */
+    font-size: clamp(40px, 6vw, 75px); /* Scales beautifully on all screens */
+    font-weight: 400;
+    line-height: 1;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+}
+
+.timer-label {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .countdown-box {
+        padding: 30px 20px;
+    }
+    
+    .timer-container {
+        gap: 15px; /* Bring numbers closer together on phones */
+    }
+    
+    .timer-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
+
+/* --- WEDDING DETAILS SECTION --- */
+.details-section {
+    background-color: #ebe7df;  
+    padding: 80px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Title Image */
+.details-title-img {
+    width: 50%;
+    height: auto;
+}
+
+/* Text Block (Date & Venue Images) */
+.details-text-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 60px;
+    width: 100%;
+}
+
+.details-text-img {
+    width: 35%;
+    height: auto;
+    display: block;
+}
+
+/* Adds space between the Date block and the Venue block */
+.venue-img {
+    margin-top: 30px; 
+}
+
+/* --- TIMELINE / ICONS --- */
+.timeline-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5vw; /* Adjusted gap slightly for images */
+    width: 100%;
+    flex-wrap: wrap; 
+}
+
+.timeline-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 160px; /* Slightly wider to accommodate the label images */
+}
+
+.timeline-icon {
+    height: 12vh; 
+    width: auto;
+    margin-bottom: 10px;
+    object-fit: contain;
+}
+
+.timeline-label-img {
+    width: 12vw; /* Makes the text image fit the width of the item */
+    height: auto;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .details-title-img {
+        width: 100vw;
+    }
+
+    .details-text-img {
+        width: 90vw;
+    }
+
+    .timeline-container {
+        gap: 40px 15px; 
+    }
+
+    .timeline-item {
+        width: 130px; 
+    }
+
+    .timeline-icon {
+        height: 65px;
+    }
+}
+
+/* --- MAP / LOCATION SECTION --- */
+.map-section {
+    /* Replace with your actual aerial photo file name */
+    background-image: url('images/map-bg.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* This ensures the section is tall enough to show the resort nicely */
+    min-height: 100vh; 
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+/* Container for the buttons */
+.map-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Space between the two buttons */
+    align-items: center;
+}
+
+/* The Button Styling */
+.map-btn {
+    background-color: #ffffff;
+    color: #b33a3a; /* Matching the pinkish-red from your navbar */
+    font-family: 'EB Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    text-decoration: none;
+    
+    /* Pill shape styling */
+    padding: 12px 35px;
+    border-radius: 50px;
+    
+    /* Soft shadow to make it pop off the image */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    
+    /* Subtle border to match the design */
+    border: 1px solid rgba(179, 58, 58, 0.2); 
+    
+    /* Smooth animation for when they hover over it */
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.map-btn:hover {
+    transform: translateY(-3px); /* Moves the button up slightly */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); /* Shadow gets bigger */
+    background-color: #faf6f6; /* Slight pinkish tint on hover */
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .map-section {
+        min-height: 50vh;
+    }
+    
+    .map-btn {
+        font-size: 18px;
+        padding: 10px 25px;
+    }
+}
+
+/* --- DRESS CODE SECTION --- */
+.dresscode-section {
+    background-color: #ebe7df;  
+    padding: 80px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Title Image */
+.dresscode-title-img {
+    width: 50%;
+    height: auto;
+}
+
+/* Text Images Container */
+.dresscode-text {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+/* This applies to all your paragraph text images */
+.text-img {
+    width: 65%;
+    height: auto;
+    display: block;
+}
+
+/* Color Palette (Kept as CSS for crispness) */
+.color-palette {
+    display: flex;
+    justify-content: center; /* Centers the squares inside the row */
+    flex-wrap: wrap; 
+    gap: 15px;
+    
+    /* ADD THESE TWO LINES */
+    width: 100%;
+    margin: 0 auto 40px auto; /* "0 auto" forces the block itself to center */
+    
+}
+
+.color-swatch {
+    width: 100px;
+    height: 100px;
+    border-radius: 4px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Gentle Reminder Spacing */
+.reminder-block {
+    margin-bottom: 60px;
+}
+
+/* Attire Groups (Ladies & Gentlemen) */
+.attire-group {
+    width: 100%;
+    margin-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* The "Ladies," and "Gentlemen," headings */
+.attire-heading-img {
+    width: 60%;
+    height: auto;
+    margin-bottom: 30px;
+}
+
+/* The wide image of the clothes */
+.attire-visual-img {
+    width: 100%;
+    max-width: 70%; 
+    height: auto;
+    object-fit: contain;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .dresscode-title-img {
+        max-width: 280px;
+    }
+
+    .color-swatch {
+        width: 45px;
+        height: 45px;
+    }
+
+    .attire-heading-img {
+        max-width: 150px;
+    }
+}
+
+/* --- GIFTS SECTION --- */
+.gifts-section {
+    /* Set the repeating pattern background */
+    background-image: url('images/gifts-pattern.png'); 
+    background-repeat: repeat;
+    background-color: #f7f5f0; /* Fallback color */
+    padding: 80px 20px;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The Wavy Card Container */
+.gifts-card {
+    /* Use your exported card image as the background */
+    background-image: url('images/gifts-card-bg.png');
+    background-size: 100% 100%; /* Stretches the card to fit the content */
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    width: 50%; 
+    
+    /* Padding keeps the text away from the wavy edges */
+    padding: 5vw 10%; 
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Wax Seal */
+.gifts-seal-img {
+    width: 5vw;
+    height: auto;
+    margin-bottom: 2vw;
+    filter: drop-shadow(0px 3px 5px rgba(0,0,0,0.2)); /* Adds a slight 3D pop */
+}
+
+/* Title */
+.gifts-title-img {
+    width: 120%;
+    height: auto;
+}
+
+/* Paragraph Text */
+.gifts-text-img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.5vw;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .gifts-section {
+        padding: 50px 15px;
+    }
+
+    .gifts-card {
+        /* Increase top/bottom padding slightly on mobile so text doesn't hit the wavy edges */
+        padding: 60px 8%; 
+    }
+
+    .gifts-seal-img {
+        width: 55px;
+        margin-bottom: 15px;
+    }
+
+    .gifts-title-img {
+        margin-bottom: 20px;
+    }
+}
+
+/* --- FAQ SECTION --- */
+.faq-section {
+    background-color: #ebe7df; 
+    padding: 80px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Title Image */
+.faq-title-img {
+    width: 60%;
+    height: auto;
+}
+
+/* Container for the text image */
+.faq-image-container {
+    width: 50%; 
+    display: flex;
+    justify-content: center;
+}
+
+/* The Q&A Text Image */
+.faq-text-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .faq-title-img {
+        max-width: 350px;
+        margin-bottom: 30px;
+    }
+    
+    /* On mobile, the text image will shrink to fit the screen width */
+    .faq-image-container {
+        width: 100%;
+    }
+}
+
+/* --- RSVP SECTION --- */
+.rsvp-section {
+    position: relative;
+    /* Replace with your actual background image */
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), /* Dark overlay for readability */
+        url('images/rsvp-bg.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    min-height: 100vh; /* Takes up most of the screen */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centers the top content vertically */
+    align-items: center;     /* Centers the top content horizontally */
+    padding: 60px 20px;
+    overflow: hidden;
+}
+
+/* Top Content Container */
+.rsvp-top-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: -10vh; /* Pushes it slightly above dead-center to match design */
+}
+
+/* Top Text Image */
+.rsvp-top-img {
+    width: 50%;
+    height: auto;
+    margin-bottom: 25px;
+}
+
+/* The Button */
+.rsvp-btn {
+    background-color: #ffffff;
+    color: #b33a3a; /* Matching your pink/red text */
+    font-family: 'EB Garamond', serif; /* Matches the button text font */
+    font-size: 20px;
+    font-weight: 500;
+    text-decoration: none;
+    
+    padding: 12px 40px;
+    border-radius: 50px; /* Pill shape */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(179, 58, 58, 0.1);
+    
+    transition: all 0.3s ease;
+}
+
+.rsvp-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    background-color: #faf6f6;
+}
+
+/* Bottom Right Text Image */
+.rsvp-bottom-img {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    width: 30%;
+    height: auto;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .rsvp-section {
+        min-height: 100vh; /* Fill the screen on mobile */
+        justify-content: center;
+    }
+
+    .rsvp-top-content {
+        margin-top: 0;
+    }
+
+    .rsvp-top-img {
+        max-width: 90%;
+    }
+
+    .rsvp-btn {
+        font-size: 18px;
+        padding: 10px 30px;
+    }
+
+    /* On mobile, center the bottom text instead of keeping it in the corner */
+    .rsvp-bottom-img {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        margin-top: 60px;
+        max-width: 220px;
+    }
+}
+
+/* =========================================
+   MOBILE ONLY STYLES (Max 768px)
+   ========================================= */
+
+/* 1. Hide the mobile text by default on desktop */
+.mobile-only-text {
+    display: none;
+}
+
+/* 2. Apply these rules ONLY when the screen is phone-sized */
+@media (max-width: 768px) {
+
+    /* Hide the desktop wide text */
+    .desktop-only-text {
+        display: none !important;
+    }
+
+    /* Show the mobile stacked text */
+    .mobile-only-text {
+        display: block;
+        width: 75%; 
+        max-width: 350px;
+        height: auto;
+        margin: -1vw auto; /* Centers it and adds space above/below */
+    }
+
+           /* --- NAVBAR ADJUSTMENTS (MOBILE) --- */
+    .navbar {
+        /* Reduce side padding from 15px to 10px to free up space */
+        padding: 10px 0px 10px 10px !important; 
+        flex-direction: row !important; 
+        align-items: center !important;
+        justify-content: space-between !important; 
+        width: 100%;
+        box-sizing: border-box; 
+    }
+
+    .nav-brand a {
+        display: flex;
+        flex-direction: column;
+        white-space: nowrap; 
+    }
+
+    .brand-name {
+        font-size: 10px !important; /* Dropped by 1px */
+        letter-spacing: 1px !important; /* Tighter letters */
+    }
+    
+    .brand-subtitle {
+        font-size: 5px !important; 
+        letter-spacing: 2px !important;
+    }
+
+    /* Target the links */
+    .nav-links {
+        gap: 20px !important; /* Dropped from 12px to 8px to bring them closer */
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap; /* Forces them to stay on one line */
+    }
+
+    .nav-links a {
+        font-size: 9px !important; /* Dropped by 1px */
+        letter-spacing: 0.5px !important; 
+        white-space: nowrap;
+    }
+
+    /* --- HERO SECTION ADJUSTMENTS --- */
+    /* =========================================
+   MOBILE ONLY STYLES (Max 768px)
+   ========================================= */
+@media (max-width: 768px) {
+
+    /* ... (Keep your existing navbar, hero-content, and mobile-only-text CSS here) ... */
+
+    /* --- REPLACE YOUR CURRENT .hero MOBILE CSS WITH THIS --- */
+    .hero {
+        /* Use the new mobile-specific image */
+        background-image: 
+            linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.2)),
+            url('images/mobile-hero-bg.png');
+        
+        background-size: cover;       /* Fills the whole phone screen */
+        background-position: center;  /* Focuses on the middle of the image */
+        
+        /* Remove the heavy top padding if it's pushing the image down too much */
+        padding-top: 15vw; 
+        padding-bottom: 40px;
+    }
+
+    /* Hide the desktop blurry background layers on mobile */
+    .hero::before,
+    .hero::after {
+        display: none; 
+    }
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between; 
+        height: 100%;
+        min-height: 75vh; /* Adjust this if the text feels too squished together */
+    }
+
+    /* Push the date and venue to the bottom */
+    .details-img {
+        width: 90%;
+        margin-top: auto; 
+    }
+}
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between; /* Pushes monogram up, details down */
+        height: 100%;
+        min-height: 80vh; /* Ensures it fills the screen */
+    }
+
+    .monogram {
+        width: 20vw;
+        margin-bottom: 10px;
+    }
+
+    .eyebrow-img {
+        width: 90vw; /* Make "The Wedding Of" a bit smaller for phones */
+        margin-bottom: 0;
+    }
+
+    /* Push the date and venue to the bottom */
+    .details-img {
+        width: 100%;
+        margin-top: auto; /* This is the magic trick that pushes it to the bottom */
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* ... (keep your existing navbar and hero mobile styles) ... */
+
+    /* --- WELCOME SECTION (MOBILE) --- */
+    .welcome-section {
+        /* Reduce the side padding slightly for phones */
+        padding: 60px 15px; 
+    }
+
+    /* Scale the floral borders to fit the screen width */
+    .floral-border {
+        width: 100%;
+        margin-bottom: 30px; /* Adjust spacing above the text */
+    }
+
+    .floral-border:last-child {
+        margin-top: 30px;
+        margin-bottom: 0;
+    }
+
+    /* The container for your Canva text images */
+    .welcome-image-container {
+        width: 150%;
+        gap: 25px; /* Space between the main text and the signature */
+        margin: 10px 0;
+    }
+
+    /* Make sure the text images don't stretch too wide */
+    .canva-text-img {
+        width: 90%; /* Leaves a nice little margin on the sides */
+        max-width: 350px; 
+        height: auto;
+    }
+
+    /* Make the signature image a bit smaller on phones */
+    .canva-sig-img {
+        width: 140px; 
+    }
+
+        /* --- COUNTDOWN SECTION (MOBILE) --- */
+    .countdown-section {
+        /* Swap to your new mobile background image */
+        background-image: url('images/countdown-bg-mobile.png');
+        
+        /* Change 'fixed' to 'scroll' for mobile. 
+           iOS Safari has a bug where 'fixed' backgrounds zoom in weirdly on phones. */
+        background-attachment: scroll; 
+        
+        /* Ensure the image fills the phone screen nicely */
+        background-size: cover;
+        background-position: center;
+        
+        /* Optional: Give it a bit more height on mobile since the screen is tall */
+        min-height: 70vh; 
+    }
+
+    /* Optional: Adjust the glass box padding so it fits better on narrow screens */
+    .countdown-box {
+        padding: 30px 15px;
+    }
+
+        @media (max-width: 768px) {
+
+    /* ... (Keep your existing navbar and hero styles) ... */
+
+    /* --- DETAILS & MAP (MOBILE ONLY) --- */
+    
+    /* Hide the desktop elements */
+    .desktop-only {
+        display: none !important;
+    }
+
+    /* Adjust the details section padding */
+    .details-section {
+        padding-bottom: 20px; /* Less space at the bottom */
+    }
+
+    /* Show the mobile wrapper */
+    .mobile-map-timeline-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        
+    }
+
+    /* Mobile Map Button */
+    .mobile-map-btn {
+        font-size: 16px;
+        padding: 10px 25px;
+        margin-bottom: 20px; /* Space between button and map */
+        width: max-content; /* Prevents it from stretching full width */
+        margin-top: -10vw;
+    }
+
+    /* Mobile Map Image Card */
+    .mobile-map-img {
+        width: 90%;
+        max-width: 400px;
+        height: auto;
+        border-radius: 15px; /* Rounded corners */
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Soft shadow */
+        margin-bottom: 20px; /* Space between map and timeline */
+    }
+
+    /* Mobile Tree Timeline Image */
+    .mobile-timeline-img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+        /* --- DRESS CODE SECTION (MOBILE) --- */
+    
+    .dresscode-section {
+        /* Gives more breathing room on the sides */
+        padding: 50px 20px; 
+    }
+
+    .dresscode-title-img {
+        width: 150vw;
+    }
+
+    /* 1. Make the text images take up the full screen width */
+    .text-img {
+        width: 100% !important; 
+        max-width: 100% !important; /* Overrides the 750px desktop limit */
+    }
+
+    .dresscode-text {
+        margin-bottom: 30px;
+    }
+
+    /* 2. Color Palette spacing */
+    .color-palette {
+        gap: 12px; /* Tighter gap so they fit nicely */
+        margin-bottom: 40px;
+        padding: 0 10px; 
+    }
+
+    .color-swatch {
+        width: 55px; /* Slightly larger squares for fingers to see */
+        height: 55px;
+    }
+
+    .reminder-block {
+        margin-bottom: 40px;
+    }
+
+    /* 3. Attire Groups spacing */
+    .attire-group {
+        margin-bottom: 40px; /* Less space between Ladies and Gentlemen */
+    }
+
+    .attire-heading-img {
+        max-width: 120px; /* Keeps "Ladies," and "Gentlemen," nicely sized */
+        margin-bottom: 15px;
+    }
+
+    .attire-desc-img {
+        margin-bottom: 25px;
+    }
+
+    /* 4. The clothes images */
+    .attire-visual-img {
+        width: 100%;
+        max-width: 100%;
+    }
+
+        /* --- DRESS CODE (MOBILE) --- */
+    
+    .dresscode-section {
+        /* Remove padding so the image goes edge-to-edge if needed */
+        padding: 40px 0; 
+        background-color: transparent; /* Let the image's background show */
+    }
+
+    /* Hide the complicated desktop HTML */
+    .desktop-dresscode {
+        display: none !important;
+    }
+
+    /* Show the single mobile image */
+    .mobile-dresscode-img {
+        display: block;
+        width: 100%;
+        max-width: 500px; /* Prevents it from looking blurry on tablets */
+        height: auto;
+        margin: 0 auto;
+    }
+        /* --- GIFTS SECTION (MOBILE) --- */
+    
+    .gifts-section {
+        /* Less padding on the outside so the card can be wider */
+        padding: 40px 10px; 
+    }
+
+    .gifts-card {
+        width: 70%;
+        padding: 10% 10%; 
+    }
+
+    .gifts-seal-img {
+        width: 55px; /* Smaller wax seal */
+        margin-bottom: 15px;
+    }
+
+    .gifts-title-img {
+        /* Adjust this to make the title fit perfectly like your screenshot */
+        width: 120%;
+        margin-bottom: 2vw;
+    }
+
+    .gifts-text-img {
+        /* Makes the text image take up most of the card's width */
+        width: 100%; 
+        margin-bottom: 10vw;
+    }
+        /* --- GIFTS SECTION (MOBILE) --- */
+
+    /* Hide the desktop text images */
+    .desktop-gifts-text {
+        display: none !important;
+    }
+
+    /* Show the mobile text images */
+    .mobile-gifts-text {
+        display: block;
+    }
+    
+        /* --- FAQ SECTION (MOBILE) --- */
+    
+    .faq-section {
+        padding: 40px 15px; /* Adjusts spacing for the mobile screen */
+    }
+
+    /* Hide the desktop FAQ elements */
+    .desktop-faq {
+        display: none !important;
+    }
+
+    /* Show the single mobile FAQ image */
+    .mobile-faq-img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+            /* --- RSVP SECTION (MOBILE) --- */
+    
+    .rsvp-section {
+        min-height: 100vh; 
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* Centers the top text/button */
+        align-items: center;
+        position: relative; /* Crucial for absolute positioning of the bottom text */
+        padding: 0; 
+        overflow: hidden;
+    }
+
+    .rsvp-top-content {
+        margin-top: -5vh; /* Pushes the button up slightly over the roses */
+        margin-bottom: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .rsvp-top-img {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .rsvp-btn {
+        font-size: 16px;
+        padding: 10px 35px;
+    }
+
+    /* FIX: Put the bottom text back in the corner */
+    .rsvp-bottom-img {
+        position: absolute; /* Takes it out of normal flow and places it on the image */
+        bottom: 8%;   /* Adjust this to move the text UP or DOWN */
+        right: 1%;    /* Adjust this to move the text LEFT or RIGHT */
+        width: 200%;   /* Adjust this to make the text BIGGER or SMALLER */
+        height: auto;
+        margin: 0;
+    }
+}
+}
+
