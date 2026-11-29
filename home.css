@@ -144,7 +144,7 @@ body {
     position: absolute;
     top: -10%; left: -10%; right: -10%; bottom: -10%; /* Stretch to hide edge artifacts */
     
-    background-image: url("images/homepage-bg.png");
+    background-image: url("images/homepage-bg.jpg");
     background-size: cover;
     background-position: center;
     
@@ -161,7 +161,7 @@ body {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
     
-    background-image: url("images/homepage-bg.png");
+    background-image: url("images/homepage-bg.jpg");
     background-size: contain; 
     background-position: center; 
     background-repeat: no-repeat;
@@ -286,7 +286,7 @@ body {
 /* --- COUNTDOWN SECTION --- */
 .countdown-section {
     /* Replace with your actual background image path */
-    background-image: url('images/countdown-bg.png'); 
+    background-image: url('images/countdown-bg.jpg'); 
     background-size: cover;
     background-position: center;
     background-attachment: fixed; /* Creates a nice parallax scrolling effect */
@@ -494,7 +494,7 @@ body {
 /* --- MAP / LOCATION SECTION --- */
 .map-section {
     /* Replace with your actual aerial photo file name */
-    background-image: url('images/map-bg.png'); 
+    background-image: url('images/map-bg.jpg'); 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -657,7 +657,7 @@ body {
 /* --- GIFTS SECTION --- */
 .gifts-section {
     /* Set the repeating pattern background */
-    background-image: url('images/gifts-pattern.png'); 
+    background-image: url('images/gifts-pattern.jpg'); 
     background-repeat: repeat;
     background-color: #f7f5f0; /* Fallback color */
     padding: 80px 20px;
@@ -949,7 +949,7 @@ body {
         /* Use the new mobile-specific image */
         background-image: 
             linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.2)),
-            url('images/mobile-hero-bg.png');
+            url('images/mobile-hero-bg.jpg');
         
         background-size: cover;       /* Fills the whole phone screen */
         background-position: center;  /* Focuses on the middle of the image */
