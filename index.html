@@ -3,297 +3,173 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vladimir & Hazel | Wedding</title>
+    <title>Adi & Hazel | Wedding</title>
     <link rel="stylesheet" href="home.css">
 </head>
 <body>
 
-        <!-- Navigation Bar -->
+    <!-- Navigation Bar -->
     <header class="navbar">
-        
-                <!-- New Left Side: Brand Text -->
         <div class="nav-brand">
             <a href="#home">
                 <span class="brand-name">Adi & Hazel</span>
                 <span class="brand-subtitle">wedding</span>
             </a>
         </div>
-
-        <!-- Right Side: Links -->
         <nav class="nav-links">
             <a href="#home">Home</a>
             <a href="#details">Details</a>
             <a href="#rsvp">RSVP</a>
         </nav>
-        
     </header>
 
-    <!-- Hero Section -->
-            <!-- HERO / HOMEPAGE -->
-        <section class="hero" id="home">
+                    <!-- HERO / HOMEPAGE -->
+    <section class="hero" id="home">
+        <div class="hero-content">
             
-                       <div class="hero-content">
-
-                <!-- Monogram -->
-                <img src="images/vh.png" alt="Vladimir and Hazel monogram" class="monogram">
-                
-                <!-- Text Images from Canva -->
-                <img src="images/the-wedding-of.png" alt="The Wedding Of" class="canva-text eyebrow-img">
-                
-                <!-- DESKTOP NAMES: Added "desktop-only-text" class here -->
-                <img src="images/v&h.png" alt="Vladimir and Hazel" class="canva-text names-img desktop-only-text">
-                
-                <!-- MOBILE NAMES: Add this new line. You'll need to export the stacked version from Canva -->
-                <img src="images/mobile-v&h.png" alt="Vladimir and Hazel" class="canva-text mobile-only-text">
-                
-                <!-- Date and Venue -->
-                <img src="images/details.png" alt="March 6, 2027 | Saturday | 3PM | Joselito's Resort" class="canva-text details-img">
-
-            </div>
-
-        </section>
-
-                   <!-- WELCOME SECTION -->
-        <section class="welcome-section" id="welcome">
+            <!-- Monogram (Anchored to top) -->
+            <img src="images/vh.png" alt="Monogram" class="monogram">
             
-            <!-- Top Floral Border -->
-            <div class="floral-border">
-                <img src="images/top-floral.png" alt="Floral border top">
-            </div>
-
-            <!-- The Canva Text Images -->
-            <div class="welcome-image-container">
+            <!-- The Grouped Text (Anchored to bottom) -->
+            <div class="hero-bottom-group">
+                <img src="images/the-wedding-of.png" alt="The Wedding Of" class="eyebrow-img">
                 
-                <!-- 1. The main welcome paragraph image -->
-                <img src="images/welcome-message.png" alt="Welcome to our wedding website" class="canva-text-img">
+                <img src="images/v&h.png" alt="Vladimir and Hazel" class="names-img desktop-only-text">
+                <img src="images/mobile-v&h.png" alt="Vladimir and Hazel" class="names-img mobile-only-text">
                 
+                <img src="images/details.png" alt="Date and Venue" class="details-img">
             </div>
-
-            <!-- Bottom Floral Border -->
-            <div class="floral-border">
-                <img src="images/bottom-floral.png" alt="Floral border bottom">
-            </div>
-
-        </section>
-
-                <!-- COUNTDOWN SECTION -->
-        <section class="countdown-section" id="countdown">
             
-            <!-- The Frosted Glass Box -->
-            <div class="countdown-box">
-                
-                <!-- Canva Text Image -->
-                <img src="images/countdown-title.png" alt="Countdown to Forever" class="countdown-title-img">
-                
-                <!-- Date and Time (You can use HTML text or another Canva PNG here) -->
-                <p class="countdown-date">March 6, 2027 &nbsp;|&nbsp; 3PM</p>
+        </div>
+    </section>
 
-                                <!-- The Timer -->
-                <div class="timer-container" id="timer">
-                    <div class="timer-block">
-                        <span id="days" class="timer-number">00</span>
-                        <span class="timer-label">DAYS</span>
-                    </div>
-                    
-                    <span class="colon">:</span> <!-- ADDED COLON -->
-                    
-                    <div class="timer-block">
-                        <span id="hours" class="timer-number">00</span>
-                        <span class="timer-label">HOURS</span>
-                    </div>
-                    
-                    <span class="colon">:</span> <!-- ADDED COLON -->
-                    
-                    <div class="timer-block">
-                        <span id="minutes" class="timer-number">00</span>
-                        <span class="timer-label">MINUTES</span>
-                    </div>
-                    
-                    <span class="colon">:</span> <!-- ADDED COLON -->
-                    
-                    <div class="timer-block">
-                        <span id="seconds" class="timer-number">00</span>
-                        <span class="timer-label">SECONDS</span>
-                    </div>
-                </div>
+    <!-- WELCOME SECTION -->
+    <section class="welcome-section" id="welcome">
+        <div class="floral-border">
+            <img src="images/top-floral.png" alt="Floral border top">
+        </div>
+        <div class="welcome-image-container">
+            <img src="images/welcome-message.png" alt="Welcome to our wedding website" class="canva-text-img">
+        </div>
+        <div class="floral-border">
+            <img src="images/bottom-floral.png" alt="Floral border bottom">
+        </div>
+    </section>
 
-            </div>
-
-        </section>
-                               <!-- WEDDING DETAILS SECTION -->
-        <section class="details-section" id="details">
+    <!-- COUNTDOWN SECTION -->
+    <section class="countdown-section" id="countdown">
+        <div class="countdown-box">
+            <img src="images/countdown-title.png" alt="Countdown to Forever" class="countdown-title-img">
+            <p class="countdown-date">March 6, 2027 &nbsp;|&nbsp; 3PM</p>
             
-            <!-- Title Image -->
-            <img src="images/details-title.png" alt="Wedding Day Details" class="details-title-img">
-
-            <!-- Date & Venue Text Images -->
-            <div class="details-text-block">
-                <img src="images/detail-datetime.png" alt="Date and Time" class="details-text-img">
-                <img src="images/detail-venue.png" alt="Venue" class="details-text-img venue-img">
-            </div>
-
-            <!-- 1. DESKTOP TIMELINE (Hidden on Mobile) -->
-            <div class="timeline-container desktop-only">
-                <div class="timeline-item">
-                    <img src="images/icon-arrival.png" alt="Guest Arrival" class="timeline-icon">
-                    <img src="images/label-arrival.png" alt="3:00 PM Guest Arrival" class="timeline-label-img">
+            <div class="timer-container" id="timer">
+                <div class="timer-block">
+                    <span id="days" class="timer-number">00</span>
+                    <span class="timer-label">DAYS</span>
                 </div>
-                <div class="timeline-item">
-                    <img src="images/icon-ceremony.png" alt="Ceremony" class="timeline-icon">
-                    <img src="images/label-ceremony.png" alt="4:00 PM Ceremony" class="timeline-label-img">
+                <span class="colon">:</span>
+                <div class="timer-block">
+                    <span id="hours" class="timer-number">00</span>
+                    <span class="timer-label">HOURS</span>
                 </div>
-                <div class="timeline-item">
-                    <img src="images/icon-cocktail.png" alt="Cocktail Hour" class="timeline-icon">
-                    <img src="images/label-cocktail.png" alt="5:30 PM Cocktail Hour" class="timeline-label-img">
+                <span class="colon">:</span>
+                <div class="timer-block">
+                    <span id="minutes" class="timer-number">00</span>
+                    <span class="timer-label">MINUTES</span>
                 </div>
-                <div class="timeline-item">
-                    <img src="images/icon-dinner.png" alt="Dinner and Toast" class="timeline-icon">
-                    <img src="images/label-dinner.png" alt="7:00 PM Dinner and Toast" class="timeline-label-img">
-                </div>
-                <div class="timeline-item">
-                    <img src="images/icon-party.png" alt="After Party" class="timeline-icon">
-                    <img src="images/label-party.png" alt="10:00 PM After Party" class="timeline-label-img">
+                <span class="colon">:</span>
+                <div class="timer-block">
+                    <span id="seconds" class="timer-number">00</span>
+                    <span class="timer-label">SECONDS</span>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- 2. MOBILE MAP & TIMELINE (Hidden on Desktop) -->
-            <div class="mobile-map-timeline-wrapper">
-                <!-- Map Button -->
-                <a href="https://maps.app.goo.gl/atWz9gNijp8cp9e78" target="_blank" class="map-btn mobile-map-btn">Click here for Google Maps</a>
-                
-                <!-- Map Image Card -->
-                <img src="images/map-bg.jpg" alt="Map Location" class="mobile-map-img">
-                
-                <!-- Tree Timeline Image -->
-                <img src="images/mobile-timeline.png" alt="Event Timeline" class="mobile-timeline-img">
+    <!-- WEDDING DETAILS SECTION -->
+    <section class="details-section" id="details">
+        <img src="images/details-title.png" alt="Wedding Day Details" class="details-title-img">
+
+        <div class="details-text-block">
+            <img src="images/detail-datetime.png" alt="Date and Time" class="details-text-img">
+            <img src="images/detail-venue.png" alt="Venue" class="details-text-img venue-img">
+        </div>
+
+        <!-- DESKTOP TIMELINE -->
+        <div class="timeline-container desktop-only">
+            <div class="timeline-item">
+                <img src="images/icon-arrival.png" alt="Guest Arrival" class="timeline-icon">
+                <img src="images/label-arrival.png" alt="3:00 PM Guest Arrival" class="timeline-label-img">
             </div>
-
-        </section>
-
-        <!-- 3. DESKTOP MAP SECTION (Hidden on Mobile) -->
-        <section class="map-section desktop-only" id="location">
-            <div class="map-buttons">
-                <a href="https://maps.app.goo.gl/atWz9gNijp8cp9e78" target="_blank" class="map-btn">Click here for Google Maps</a>
+            <div class="timeline-item">
+                <img src="images/icon-ceremony.png" alt="Ceremony" class="timeline-icon">
+                <img src="images/label-ceremony.png" alt="4:00 PM Ceremony" class="timeline-label-img">
             </div>
-        </section>
+            <div class="timeline-item">
+                <img src="images/icon-cocktail.png" alt="Cocktail Hour" class="timeline-icon">
+                <img src="images/label-cocktail.png" alt="5:30 PM Cocktail Hour" class="timeline-label-img">
+            </div>
+            <div class="timeline-item">
+                <img src="images/icon-dinner.png" alt="Dinner and Toast" class="timeline-icon">
+                <img src="images/label-dinner.png" alt="7:00 PM Dinner and Toast" class="timeline-label-img">
+            </div>
+            <div class="timeline-item">
+                <img src="images/icon-party.png" alt="After Party" class="timeline-icon">
+                <img src="images/label-party.png" alt="10:00 PM After Party" class="timeline-label-img">
+            </div>
+        </div>
 
-                <!-- DRESS CODE SECTION -->
-        <section class="dresscode-section" id="dresscode">
+        <!-- MOBILE MAP & TIMELINE -->
+        <div class="mobile-map-timeline-wrapper">
+            <a href="https://maps.app.goo.gl/atWz9gNijp8cp9e78" target="_blank" class="map-btn">Click here for Google Maps</a>
+            <img src="images/map-bg.jpg" alt="Map Location" class="mobile-map-img">
+            <img src="images/mobile-timeline.png" alt="Event Timeline" class="mobile-timeline-img">
+        </div>
+    </section>
+
+    <!-- DESKTOP MAP SECTION -->
+    <section class="map-section desktop-only" id="location">
+        <div class="map-buttons">
+            <a href="https://maps.app.goo.gl/atWz9gNijp8cp9e78" target="_blank" class="map-btn">Click here for Google Maps</a>
+        </div>
+    </section>
+
+    <!-- DRESS CODE SECTION (Now a single image) -->
+    <section class="dresscode-section" id="dresscode">
+        <img src="images/dresscode-full.png" alt="Dress Code" class="single-section-img">
+    </section>
+
+        <!-- GIFTS SECTION -->
+    <section class="gifts-section" id="gifts">
+        <div class="gifts-card">
+            <!-- Wax Seal -->
+            <img src="images/gifts-seal.png" alt="VH Wax Seal" class="gifts-seal-img">
             
-            <!-- ========================================== -->
-            <!-- DESKTOP VERSION (Must be wrapped in this div) -->
-            <!-- ========================================== -->
-            <div class="desktop-dresscode">
-                
-                <!-- YOUR DESKTOP TITLE -->
-                <img src="images/dresscode-title.png" alt="Dress Code" class="dresscode-title-img">
+            <!-- DESKTOP TEXT (Hidden on mobile) -->
+            <img src="images/gifts-title.png" alt="A Little Note on Gifts" class="gifts-title-img desktop-gifts-text">
+            <img src="images/gifts-text.png" alt="Gift message" class="gifts-text-img desktop-gifts-text">
 
-                <!-- YOUR DESKTOP INTRO TEXT -->
-                <div class="dresscode-text">
-                    <img src="images/dc-intro.png" alt="Dress code instructions" class="text-img">
-                </div>
+            <!-- MOBILE TEXT (Hidden on desktop) -->
+            <img src="images/mobile-gifts-title.png" alt="A Little Note on Gifts" class="gifts-title-img mobile-gifts-text">
+            <img src="images/mobile-gifts-text.png" alt="Gift message" class="gifts-text-img mobile-gifts-text">
+        </div>
+    </section>
 
-                <!-- YOUR DESKTOP COLOR PALETTE -->
-                <div class="color-palette">
-                    <div class="color-swatch" style="background-color: #e3d5c3;"></div>
-                    <div class="color-swatch" style="background-color: #c6c8ca;"></div>
-                    <div class="color-swatch" style="background-color: #f4d8d8;"></div>
-                    <div class="color-swatch" style="background-color: #f5d4b8;"></div>
-                    <div class="color-swatch" style="background-color: #fcf4cc;"></div>
-                    <div class="color-swatch" style="background-color: #d1dfc9;"></div>
-                    <div class="color-swatch" style="background-color: #d6e6f3;"></div>
-                    <div class="color-swatch" style="background-color: #e1daef;"></div>
-                    <div class="color-swatch" style="background-color: #dcd3d3;"></div>
-                </div>
+    <!-- FAQ SECTION (Now a single image) -->
+    <section class="faq-section" id="faq">
+        <img src="images/faq-full.png" alt="Frequently Asked Questions" class="single-section-img">
+    </section>
 
-                <!-- YOUR DESKTOP REMINDER -->
-                <div class="dresscode-text reminder-block">
-                    <img src="images/dc-reminder.png" alt="Gentle Reminder" class="text-img">
-                </div>
+    <!-- RSVP SECTION -->
+    <section class="rsvp-section" id="rsvp">
+        <div class="rsvp-top-content">
+            <img src="images/rsvp-top-text.png" alt="Please confirm your attendance" class="rsvp-top-img">
+            <a href="https://rsvp.maartiste.com/app/rsvp/adiandhazel" class="rsvp-btn">Click here to RSVP</a>
+        </div>
+        <img src="images/rsvp-bottom-text.png" alt="With love, Adi & Hazel" class="rsvp-bottom-img">
+    </section>
 
-                <!-- YOUR DESKTOP LADIES SECTION -->
-                <div class="attire-group">
-                    <img src="images/dc-ladies-heading.png" alt="Ladies" class="attire-heading-img">
-                    <img src="images/ladies-row.png" alt="Ladies Attire Inspiration" class="attire-visual-img">
-                </div>
-
-                <!-- YOUR DESKTOP GENTLEMEN SECTION -->
-                <div class="attire-group">
-                    <img src="images/dc-gentlemen-heading.png" alt="Gentlemen" class="attire-heading-img">
-                    <img src="images/gentlemen-row.png" alt="Gentlemen Attire Inspiration" class="attire-visual-img">
-                </div>
-
-            </div> <!-- END OF DESKTOP DRESSCODE DIV -->
-            <!-- ========================================== -->
-
-
-            <!-- ========================================== -->
-            <!-- MOBILE VERSION (Single Image) -->
-            <!-- ========================================== -->
-            <img src="images/dresscode-full-mobile.jpg" alt="Dress Code Mobile" class="mobile-dresscode-img">
-
-        </section>
-
-                <!-- GIFTS SECTION -->
-        <section class="gifts-section" id="gifts">
-            
-                        <!-- The Wavy Card -->
-            <div class="gifts-card">
-                
-                <!-- Wax Seal (Same for both) -->
-                <img src="images/gifts-seal.png" alt="VH Wax Seal" class="gifts-seal-img">
-                
-                <!-- ========================================== -->
-                <!-- DESKTOP TEXT -->
-                <!-- ========================================== -->
-                <img src="images/gifts-title.png" alt="A Little Note on Gifts" class="gifts-title-img desktop-gifts-text">
-                <img src="images/gifts-text.png" alt="Gift message" class="gifts-text-img desktop-gifts-text">
-
-                <!-- ========================================== -->
-                <!-- MOBILE TEXT (Add your new assets here) -->
-                <!-- ========================================== -->
-                <img src="images/mobile-gifts-title.png" alt="A Little Note on Gifts" class="gifts-title-img mobile-gifts-text">
-                <img src="images/mobile-gifts-text.png" alt="Gift message" class="gifts-text-img mobile-gifts-text">
-
-            </div>
-
-        </section>
-
-                        <!-- FAQ SECTION -->
-        <section class="faq-section" id="faq">
-            
-            <!-- ========================================== -->
-            <!-- DESKTOP VERSION -->
-            <!-- ========================================== -->
-            <img src="images/faq-title.png" alt="Frequently Asked Questions" class="faq-title-img desktop-faq">
-            
-            <div class="faq-image-container desktop-faq">
-                <img src="images/faq-texts.png" alt="Frequently Asked Questions and Answers" class="faq-text-img">
-            </div>
-
-            <!-- ========================================== -->
-            <!-- MOBILE VERSION (Single Image) -->
-            <!-- ========================================== -->
-            <img src="images/faq-mobile-full.png" alt="Frequently Asked Questions" class="mobile-faq-img">
-
-        </section>
-
-                <!-- RSVP SECTION -->
-        <section class="rsvp-section" id="rsvp">
-            
-            <!-- Top Centered Content -->
-            <div class="rsvp-top-content">
-                <img src="images/rsvp-top-text.png" alt="Please confirm your attendance before February 6, 2027" class="rsvp-top-img">
-                
-                <!-- The Clickable Button -->
-                <!-- Replace "#actual-rsvp-link" with your actual RSVP link (like a Google Form) or an anchor to your RSVP section -->
-                <a href="https://rsvp.maartiste.com/app/rsvp/adiandhazel" class="rsvp-btn">Click here to RSVP</a>
-            </div>
-
-            <!-- Bottom Right Text -->
-            <img src="images/rsvp-bottom-text.png" alt="We can't wait to celebrate our wedding with you! With love, Adi & Hazel" class="rsvp-bottom-img">
-
-        </section>
-        <script src="home.js"></script>
+    <script src="home.js"></script>
+    
 </body>
 </html>
