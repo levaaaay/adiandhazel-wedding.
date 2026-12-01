@@ -735,6 +735,7 @@ section {
         margin: 0 auto;
     }
 }
+}
 
 /* --- LAPTOP SCREEN HEIGHT ADJUSTMENTS (Do not change) --- */
 @media (max-height: 900px) and (min-width: 769px) {
