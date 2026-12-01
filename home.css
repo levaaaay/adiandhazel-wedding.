@@ -22,6 +22,18 @@ section {
     display: none;
 }
 
+/* Hide the mobile welcome text on desktop */
+.mobile-welcome-text {
+    display: none;
+}
+.mobile-dresscode-img {
+    display: none;
+}
+
+/* Hide mobile FAQ on desktop */
+.mobile-faq-img {
+    display: none;
+}
 /* --- NAVIGATION --- */
 .navbar {
     position: fixed; 
@@ -102,6 +114,38 @@ section {
     top: -20px; left: -20px; right: -20px; bottom: -20px; 
     background-image: url("images/homepage-bg.png"); 
     background-size: cover;
+    background-position: center 30%; 
+    filter: blur(20px) brightness(0.5); 
+    z-index: 1; 
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("images/homepage-bg.png"); 
+    background-size: contain; 
+    background-position: center 30%; 
+    background-repeat: no-repeat;
+    filter: drop-shadow(0px 0px 20px rgba(0, 0, 0, 0.5));
+    z-index: 2; 
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh; 
+    overflow: hidden;
+    background-color: #ebe7df; 
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -20px; left: -20px; right: -20px; bottom: -20px; 
+    background-image: url("images/homepage-bg.png"); 
+    background-size: cover;
     background-position: center 30%; /* Shifted up slightly */
     filter: blur(20px) brightness(0.5); 
     z-index: 1; 
@@ -139,14 +183,14 @@ section {
 /* 2. Lock the Text Group to the Bottom */
 .hero-bottom-group {
     position: absolute;
-    bottom: 2vh; /* Keeps it near the bottom */
+    bottom: 2vh; /* Keeps it near the bottom (DESKTOP) */
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
-    max-width: 1000px; /* RESTORED: Large size */
+    max-width: 1000px; 
 }
 
 /* --- RESTORED PERFECT IMAGE SIZES --- */
@@ -157,28 +201,90 @@ section {
 }
 
 .eyebrow-img { 
-    width: 40%; /* RESTORED: Bigger "The Wedding Of" */
+    width: 40%; 
     max-width: 450px;
-    margin-bottom: 5px; /* Tightened spacing */
+    margin-bottom: 5px; 
 }
 
 .names-img { 
-    width: 90%; /* RESTORED: Big names */
-    margin-bottom: 10px; /* Tightened spacing */
+    width: 90%; 
+    margin-bottom: 10px; 
 }
 
 .details-img { 
-    width: 50%; /* RESTORED: Proper date size */
+    width: 50%; 
     max-width: 450px; 
 }
 
 /* --- FORCE VISIBILITY TOGGLES --- */
-/* This forces the mobile text to hide on desktop */
-.mobile-only-text {
-    display: none !important;
-}
-.desktop-only-text {
-    display: block !important;
+.mobile-only-text { display: none !important; }
+.desktop-only-text { display: block !important; }
+
+
+/* =========================================
+   MOBILE ONLY STYLES (Max 768px)
+   ========================================= */
+@media (max-width: 768px) {
+    
+    .desktop-only, .desktop-only-text { display: none !important; }
+    .mobile-only-text, .mobile-map-timeline-wrapper { display: flex; }
+    .mobile-only-text { display: block !important; }
+
+    /* Hero */
+    .hero { 
+        background-image: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.4)), url('images/mobile-hero-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        padding-bottom: 0; 
+        height: 100vh; 
+        height: 100svh; 
+    }
+    .hero::before, .hero::after { display: none; }
+    
+    .hero-content { 
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between; 
+        padding-top: 12vh; 
+        padding-bottom: 6vh; 
+    }
+
+    .monogram { 
+        position: relative; 
+        top: auto; left: auto; transform: none;
+        width: 70px; 
+        margin-bottom: 0; 
+    }
+
+    .hero-bottom-group {
+        position: relative; 
+        bottom: auto; left: auto; transform: none;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: auto; /* Pushes the text to the bottom */
+    }
+
+    .eyebrow-img { width: 180px; margin-bottom: 10px; }
+    
+    .names-img { 
+        width: 75%; 
+        max-width: 350px; 
+        margin-bottom: 0; 
+    }
+    
+    .details-img { 
+        width: 90%; 
+        max-width: 300px; 
+        margin-top: 20px; 
+    }
+    
+    /* ... (Keep the rest of your mobile styles for Navbar, Welcome, etc. exactly as they are) ... */
 }
 
 /* --- WELCOME SECTION --- */
@@ -301,8 +407,37 @@ section {
 
 .map-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); background-color: #faf6f6; }
 
-/* --- SINGLE IMAGE SECTIONS (DRESS CODE, FAQ) --- */
-.dresscode-section, .faq-section {
+/* --- DRESS CODE SECTION (DESKTOP) --- */
+.dresscode-section {
+    background-color: #ebe7df;  
+    display: flex;
+    justify-content: center; /* Centers the content */
+    padding: 150px 20px; /* Adds space around the edges */
+}
+
+.desktop-dresscode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px; /* Prevents the images from stretching too wide on large monitors */
+    gap: 150px; /* THIS IS THE MAGIC: Adds the exact gap between the top and bottom sections */
+}
+
+.dc-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Optional: If your images have a different background color than the site, this ensures it blends perfectly */
+    background-color: transparent; 
+}
+
+.mobile-dresscode-img {
+    display: none;
+}
+
+/* --- FAQ SECTION (DESKTOP) --- */
+.faq-section {
     background-color: #ebe7df;  
     display: flex;
     justify-content: center;
@@ -311,8 +446,11 @@ section {
 
 /* --- GIFTS SECTION (DESKTOP) --- */
 .gifts-section {
-    background-image: url('images/gifts-pattern.jpg'); /* Change to .png if your file is png */
-    background-repeat: repeat;
+    background-image: url('images/gifts-pattern.jpg'); 
+    
+    /* ADD THIS LINE: Shrinks the pattern down to a delicate size */
+    background-size: 100%; 
+    
     background-color: #f7f5f0; 
     padding: 80px 20px;
     display: flex;
@@ -477,15 +615,44 @@ section {
     .mobile-map-img { width: 100%; max-width: 400px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
     .mobile-timeline-img { width: 100%; max-width: 350px; height: auto; }
 
-    /* Single Image Sections (Dress Code, Gifts, FAQ) */
-    .dresscode-section, .gifts-section, .faq-section { padding: 1; } 
-    .single-section-img { max-width: 100%; } 
+        /* --- DRESS CODE (MOBILE) --- */
+    .dresscode-section { 
+        padding: 0; 
+    }
+    .desktop-dresscode { 
+        display: none !important; 
+    }
+    .mobile-dresscode-img {
+        display: block !important;
+        width: 100%;
+        height: auto;
+    }
+
+      /* --- GIFTS & FAQ (MOBILE) --- */
+    .gifts-section { padding: 1; } /* Kept your existing gifts padding */
+    
+    .faq-section { 
+        padding: 1; /* Removes padding so the image goes edge-to-edge */
+    }
+
+    /* Swap the FAQ images */
+    .desktop-faq-img {
+        display: none !important;
+    }
+    
+    .mobile-faq-img {
+        display: block !important;
+        width: 100%;
+        height: auto;
+    }
 
         /* --- RSVP SECTION (MOBILE) --- */
     .rsvp-section {
         justify-content: center; /* Centers the text and button vertically */
         padding: 20px; 
     }
+
+    
 
     .rsvp-top-content {
         margin-top: -50vh; /* Lifts it slightly above center like your target image */
@@ -518,6 +685,8 @@ section {
            /* --- GIFTS SECTION (MOBILE) --- */
     .gifts-section {
         padding: 40px 15px; 
+
+        background-size: 100%;
     }
 
     .gifts-card {
@@ -548,6 +717,17 @@ section {
     }
     .gifts-text-img { 
         max-width: 100%; 
+    }
+        /* Swap the welcome text images */
+    .desktop-welcome-text {
+        display: none !important;
+    }
+    
+    .mobile-welcome-text {
+        display: block !important;
+        width: 80%;
+        height: auto;
+        margin: 0 auto;
     }
 }
 
