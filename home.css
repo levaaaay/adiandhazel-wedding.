@@ -536,12 +536,13 @@ section {
     .nav-links a { font-size: 10px; letter-spacing: 1px; }
 
     /* Hero - EXACT MATCH TO TARGET IMAGE */
-    .hero { 
+     .hero { 
         background-image: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.4)), url('images/mobile-hero-bg.jpg');
         background-size: cover;
-        background-position: center;
-        padding-bottom: 0; 
-    }
+        
+        /* CHANGE THIS LINE: Moves the couple higher up on the screen */
+        background-position: center 20%; 
+        
     .hero::before, .hero::after { display: none; }
     
     /* Make the hero content a flexbox column */
@@ -574,11 +575,15 @@ section {
         align-items: center;
     }
 
-    .eyebrow-img { width: 180px; margin-bottom: 5px; }
+     .eyebrow-img { width: 180px; margin-bottom: 10px; }
     
     .names-img { 
-        width: 75%; 
-        max-width: 350px; 
+        /* CHANGE THIS LINE: Makes the names slightly smaller */
+        width: 65%; 
+        
+        /* CHANGE THIS LINE: Caps the maximum width */
+        max-width: 300px; 
+        
         margin-bottom: 0; 
     }
     
