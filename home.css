@@ -316,9 +316,22 @@ section {
 /* --- FAQ SECTION (DESKTOP) --- */
 .faq-section {
     background-color: #ebe7df;  
-    display: flex;
-    justify-content: center;
+    display: block; /* Changed from flex to block */
+    text-align: center; /* Centers the image */
     padding: 40px 20px;
+}
+
+.faq-section img {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    display: block;
+    margin: 0 auto; /* Centers the image perfectly */
+}
+
+/* FORCE the mobile image to hide on desktop */
+.mobile-faq-img {
+    display: none !important;
 }
 
 .single-section-img {
