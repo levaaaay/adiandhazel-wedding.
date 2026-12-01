@@ -286,7 +286,7 @@ section {
 /* --- GIFTS SECTION (DESKTOP) --- */
 .gifts-section {
     background-image: url('images/gifts-pattern.jpg'); 
-    background-size: 150px; /* Fixed the pattern size for desktop */
+    background-size: 100%; /* Fixed the pattern size for desktop */
     background-repeat: repeat;
     background-color: #f7f5f0; 
     padding: 80px 20px;
@@ -384,33 +384,68 @@ section {
     .nav-links { gap: 15px; }
     .nav-links a { font-size: 10px; letter-spacing: 1px; }
 
-    /* Hero */
+        /* Hero */
     .hero { 
         background-image: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.4)), url('images/mobile-hero-bg.jpg');
         background-size: cover;
-        background-position: center 20%; /* Moves couple up */
+        
+        /* Moved the background image up slightly so the couple shifts up */
+        background-position: center 10%; 
+        
         height: 100vh; 
         height: 100svh; 
+        padding-bottom: 0;
     }
     .hero::before, .hero::after { display: none; }
     
     .hero-content { 
-        position: relative;
-        width: 100%;
-        height: 100%;
+        position: absolute;
+        inset: 0;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: space-between; 
-        padding-top: 12vh; 
-        padding-bottom: 6vh; 
     }
 
-    .monogram { position: relative; top: auto; left: auto; transform: none; width: 70px; margin-bottom: 0; }
-    .hero-bottom-group { position: relative; bottom: auto; left: auto; transform: none; width: 100%; display: flex; flex-direction: column; align-items: center; margin-top: auto; }
-    .eyebrow-img { width: 180px; margin-bottom: 10px; }
-    .names-img { width: 65%; max-width: 300px; margin-bottom: 0; }
-    .details-img { width: 90%; max-width: 300px; margin-top: 20px; }
+    /* 1. Lock the Monogram to the top */
+    .monogram { 
+        position: absolute; 
+        top: 10vh; 
+        left: 50%;
+        transform: translateX(-50%);
+        width: 70px; 
+        margin-bottom: 0; 
+    }
+
+    /* 2. Lock the Names to the upper-middle area */
+    .hero-bottom-group {
+        position: absolute; 
+        top: 18vh; /* Adjust this number to move the names up or down */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .eyebrow-img { width: 180px; margin-bottom: -2vh; }
+    
+    .names-img { 
+        width: 75%; 
+        max-width: 350px; 
+        margin-bottom: 0; 
+    }
+    
+    /* 3. Lock the Date to the very bottom of the screen */
+    .details-img { 
+        position: absolute;
+        bottom: 5vh; /* Keeps it near the bottom edge */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%; 
+        max-width: 300px; 
+        margin-top: 0; 
+    }
 
     /* Welcome */
     .welcome-section { padding: 40px 15px; }
