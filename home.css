@@ -409,7 +409,7 @@ section {
     /* 1. Lock the Monogram to the top */
     .monogram { 
         position: absolute; 
-        top: 6vh; 
+        top: 7vh; 
         left: 50%;
         transform: translateX(-50%);
         width: 70px; 
@@ -419,7 +419,7 @@ section {
     /* 2. Lock the Names to the upper-middle area */
     .hero-bottom-group {
         position: absolute; 
-        top: 15vh; /* Adjust this number to move the names up or down */
+        top: 16vh; /* Adjust this number to move the names up or down */
         left: 50%;
         transform: translateX(-50%);
         width: 100%;
