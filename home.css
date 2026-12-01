@@ -9,31 +9,24 @@
 
 html, body {
     width: 100%;
-    overflow-x: hidden; /* Prevents side-scrolling */
+    overflow-x: hidden;
     background-color: #f8f5ef;
 }
 
 section {
-    scroll-margin-top: 80px; /* Offset for fixed navbar */
+    scroll-margin-top: 80px;
 }
 
 /* --- DESKTOP / MOBILE VISIBILITY TOGGLES --- */
-.mobile-only-text, .mobile-map-timeline-wrapper {
+.mobile-only-text, 
+.mobile-map-timeline-wrapper, 
+.mobile-welcome-text, 
+.mobile-dresscode-img, 
+.mobile-faq-img, 
+.mobile-gifts-text {
     display: none;
 }
 
-/* Hide the mobile welcome text on desktop */
-.mobile-welcome-text {
-    display: none;
-}
-.mobile-dresscode-img {
-    display: none;
-}
-
-/* Hide mobile FAQ on desktop */
-.mobile-faq-img {
-    display: none;
-}
 /* --- NAVIGATION --- */
 .navbar {
     position: fixed; 
@@ -99,7 +92,7 @@ section {
     opacity: 0.5;
 }
 
-/* --- HERO SECTION --- */
+/* --- HERO SECTION (DESKTOP) --- */
 .hero {
     position: relative;
     width: 100%;
@@ -131,46 +124,12 @@ section {
     z-index: 2; 
 }
 
-/* --- HERO SECTION --- */
-.hero {
-    position: relative;
-    width: 100%;
-    height: 100vh; 
-    overflow: hidden;
-    background-color: #ebe7df; 
-}
-
-.hero::before {
-    content: '';
-    position: absolute;
-    top: -20px; left: -20px; right: -20px; bottom: -20px; 
-    background-image: url("images/homepage-bg.png"); 
-    background-size: cover;
-    background-position: center 30%; /* Shifted up slightly */
-    filter: blur(20px) brightness(0.5); 
-    z-index: 1; 
-}
-
-.hero::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background-image: url("images/homepage-bg.png"); 
-    background-size: contain; 
-    background-position: center 30%; /* Shifted up slightly to give text room at the bottom */
-    background-repeat: no-repeat;
-    filter: drop-shadow(0px 0px 20px rgba(0, 0, 0, 0.5));
-    z-index: 2; 
-}
-
-/* --- HERO CONTENT LAYOUT --- */
 .hero-content {
     position: absolute;
     inset: 0;
     z-index: 10; 
 }
 
-/* 1. Lock the Monogram to the Top */
 .monogram { 
     position: absolute;
     top: 10vh; 
@@ -180,10 +139,9 @@ section {
     filter: drop-shadow(1px 1px 8px rgba(0, 0, 0, 0.6));
 }
 
-/* 2. Lock the Text Group to the Bottom */
 .hero-bottom-group {
     position: absolute;
-    bottom: 2vh; /* Keeps it near the bottom (DESKTOP) */
+    bottom: 2vh; 
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -193,101 +151,20 @@ section {
     max-width: 1000px; 
 }
 
-/* --- RESTORED PERFECT IMAGE SIZES --- */
 .eyebrow-img, .names-img, .details-img {
     display: block;
     height: auto;
     filter: drop-shadow(1px 1px 8px rgba(0, 0, 0, 0.6));
 }
 
-.eyebrow-img { 
-    width: 40%; 
-    max-width: 450px;
-    margin-bottom: 5px; 
-}
+.eyebrow-img { width: 40%; max-width: 450px; margin-bottom: 5px; }
+.names-img { width: 90%; margin-bottom: 10px; }
+.details-img { width: 50%; max-width: 450px; }
 
-.names-img { 
-    width: 90%; 
-    margin-bottom: 10px; 
-}
-
-.details-img { 
-    width: 50%; 
-    max-width: 450px; 
-}
-
-/* --- FORCE VISIBILITY TOGGLES --- */
 .mobile-only-text { display: none !important; }
 .desktop-only-text { display: block !important; }
 
-
-/* =========================================
-   MOBILE ONLY STYLES (Max 768px)
-   ========================================= */
-@media (max-width: 768px) {
-    
-    .desktop-only, .desktop-only-text { display: none !important; }
-    .mobile-only-text, .mobile-map-timeline-wrapper { display: flex; }
-    .mobile-only-text { display: block !important; }
-
-    /* Hero */
-    .hero { 
-        background-image: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.4)), url('images/mobile-hero-bg.jpg');
-        background-size: cover;
-        background-position: center;
-        padding-bottom: 0; 
-        height: 100vh; 
-        height: 100svh; 
-    }
-    .hero::before, .hero::after { display: none; }
-    
-    .hero-content { 
-        position: relative;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-between; 
-        padding-top: 12vh; 
-        padding-bottom: 6vh; 
-    }
-
-    .monogram { 
-        position: relative; 
-        top: auto; left: auto; transform: none;
-        width: 70px; 
-        margin-bottom: 0; 
-    }
-
-    .hero-bottom-group {
-        position: relative; 
-        bottom: auto; left: auto; transform: none;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        margin-top: auto; /* Pushes the text to the bottom */
-    }
-
-    .eyebrow-img { width: 180px; margin-bottom: 10px; }
-    
-    .names-img { 
-        width: 75%; 
-        max-width: 350px; 
-        margin-bottom: 0; 
-    }
-    
-    .details-img { 
-        width: 90%; 
-        max-width: 300px; 
-        margin-top: 20px; 
-    }
-    
-    /* ... (Keep the rest of your mobile styles for Navbar, Welcome, etc. exactly as they are) ... */
-}
-
-/* --- WELCOME SECTION --- */
+/* --- WELCOME SECTION (DESKTOP) --- */
 .welcome-section {
     background-color: #ebe7df; 
     padding: 60px 20px;   
@@ -297,35 +174,13 @@ section {
     text-align: center;
 }
 
-.floral-border {
-    width: 90%; 
-    max-width: 800px;
-    margin-bottom: 20px;
-}
+.floral-border { width: 90%; max-width: 800px; margin-bottom: 20px; }
+.floral-border:last-child { margin-top: 20px; margin-bottom: 0; }
+.floral-border img { width: 100%; height: auto; display: block; }
+.welcome-image-container { width: 90%; max-width: 800px; margin: 20px 0; }
+.canva-text-img { width: 100%; height: auto; }
 
-.floral-border:last-child {
-    margin-top: 20px;
-    margin-bottom: 0;
-}
-
-.floral-border img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.welcome-image-container {
-    width: 90%;
-    max-width: 800px;
-    margin: 20px 0;
-}
-
-.canva-text-img {
-    width: 100%;
-    height: auto;
-}
-
-/* --- COUNTDOWN SECTION --- */
+/* --- COUNTDOWN SECTION (DESKTOP) --- */
 .countdown-section {
     background-image: url('images/countdown-bg.jpg'); 
     background-size: cover;
@@ -354,14 +209,13 @@ section {
 
 .countdown-title-img { width: 100%; max-width: 400px; margin-bottom: 10px; }
 .countdown-date { font-family: 'Cinzel', serif; font-size: 18px; letter-spacing: 2px; margin-bottom: 30px; }
-
 .timer-container { display: flex; justify-content: center; align-items: flex-start; gap: 15px; }
 .timer-block { display: flex; flex-direction: column; align-items: center; }
 .timer-number { font-family: 'Cinzel', serif; font-size: clamp(40px, 6vw, 70px); line-height: 1; }
 .timer-label { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 2px; margin-top: 10px; }
 .colon { font-family: 'Cinzel', serif; font-size: clamp(40px, 6vw, 70px); line-height: 1; margin-top: 8px; }
 
-/* --- WEDDING DETAILS SECTION --- */
+/* --- WEDDING DETAILS SECTION (DESKTOP) --- */
 .details-section {
     background-color: #ebe7df;  
     padding: 80px 20px;
@@ -404,15 +258,14 @@ section {
     border: 1px solid rgba(179, 58, 58, 0.2); 
     transition: all 0.3s ease;
 }
-
 .map-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); background-color: #faf6f6; }
 
 /* --- DRESS CODE SECTION (DESKTOP) --- */
 .dresscode-section {
     background-color: #ebe7df;  
     display: flex;
-    justify-content: center; /* Centers the content */
-    padding: 150px 20px; /* Adds space around the edges */
+    justify-content: center; 
+    padding: 80px 20px; 
 }
 
 .desktop-dresscode {
@@ -420,37 +273,21 @@ section {
     flex-direction: column;
     align-items: center;
     width: 100%;
-    max-width: 1200px; /* Prevents the images from stretching too wide on large monitors */
-    gap: 150px; /* THIS IS THE MAGIC: Adds the exact gap between the top and bottom sections */
+    max-width: 1200px; 
+    gap: 80px; 
 }
 
 .dc-img {
     width: 100%;
     height: auto;
     display: block;
-    /* Optional: If your images have a different background color than the site, this ensures it blends perfectly */
-    background-color: transparent; 
-}
-
-.mobile-dresscode-img {
-    display: none;
-}
-
-/* --- FAQ SECTION (DESKTOP) --- */
-.faq-section {
-    background-color: #ebe7df;  
-    display: flex;
-    justify-content: center;
-    padding: 40px 20px;
 }
 
 /* --- GIFTS SECTION (DESKTOP) --- */
 .gifts-section {
     background-image: url('images/gifts-pattern.jpg'); 
-    
-    /* ADD THIS LINE: Shrinks the pattern down to a delicate size */
-    background-size: 100%; 
-    
+    background-size: 150px; /* Fixed the pattern size for desktop */
+    background-repeat: repeat;
     background-color: #f7f5f0; 
     padding: 80px 20px;
     display: flex;
@@ -476,10 +313,22 @@ section {
 .gifts-title-img { width: 100%; max-width: 450px; height: auto; margin-bottom: 30px; }
 .gifts-text-img { width: 100%; max-width: 650px; height: auto; }
 
-/* Hide mobile text on desktop */
-.mobile-gifts-text { display: none; }
+/* --- FAQ SECTION (DESKTOP) --- */
+.faq-section {
+    background-color: #ebe7df;  
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
 
-/* --- RSVP SECTION --- */
+.single-section-img {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    display: block;
+}
+
+/* --- RSVP SECTION (DESKTOP) --- */
 .rsvp-section {
     position: relative;
     background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('images/rsvp-bg.png'); 
@@ -507,16 +356,10 @@ section {
     border: 1px solid rgba(179, 58, 58, 0.1);
     transition: all 0.3s ease;
 }
-
 .rsvp-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); }
 
-.rsvp-bottom-img {
-    position: absolute;
-    bottom: 40px;
-    right: 40px;
-    width: 40%;
-    height: auto;
-}
+.rsvp-bottom-img { position: absolute; bottom: 40px; right: 40px; width: 40%; height: auto; }
+
 
 /* =========================================
    MOBILE ONLY STYLES (Max 768px)
@@ -524,9 +367,15 @@ section {
 @media (max-width: 768px) {
     
     /* Visibility Toggles */
-    .desktop-only, .desktop-only-text { display: none !important; }
-    .mobile-only-text, .mobile-map-timeline-wrapper { display: flex; }
+    .desktop-only, .desktop-only-text, .desktop-welcome-text, .desktop-dresscode, .desktop-faq-img, .desktop-gifts-text { 
+        display: none !important; 
+    }
     .mobile-only-text { display: block !important; }
+    .mobile-map-timeline-wrapper { display: flex !important; }
+    .mobile-welcome-text { display: block !important; width: 85%; height: auto; margin: 0 auto; }
+    .mobile-dresscode-img { display: block !important; width: 100%; height: auto; }
+    .mobile-faq-img { display: block !important; width: 100%; height: auto; }
+    .mobile-gifts-text { display: block !important; }
 
     /* Navbar */
     .navbar { padding: 10px 15px; }
@@ -535,64 +384,33 @@ section {
     .nav-links { gap: 15px; }
     .nav-links a { font-size: 10px; letter-spacing: 1px; }
 
-    /* Hero - EXACT MATCH TO TARGET IMAGE */
-     .hero { 
+    /* Hero */
+    .hero { 
         background-image: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.4)), url('images/mobile-hero-bg.jpg');
         background-size: cover;
-        
-        /* CHANGE THIS LINE: Moves the couple higher up on the screen */
-        background-position: center 20%; 
-        
+        background-position: center 20%; /* Moves couple up */
+        height: 100vh; 
+        height: 100svh; 
+    }
     .hero::before, .hero::after { display: none; }
     
-    /* Make the hero content a flexbox column */
     .hero-content { 
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding-top: 7vh; /* Space for navbar */
-        padding-bottom: 5vh; /* Space at bottom */
-    }
-
-    /* Reset the desktop absolute positioning for mobile */
-    .monogram { 
-        position: relative; 
-        top: auto; left: auto; transform: none;
-        width: 70px; 
-        margin-bottom: 15px; 
-    }
-
-    /* Let the text group fill the rest of the space */
-    .hero-bottom-group {
-        position: relative; 
-        bottom: auto; left: auto; transform: none;
+        position: relative;
         width: 100%;
-        flex-grow: 1; /* This makes it fill the empty space */
+        height: 100%;
         display: flex;
         flex-direction: column;
         align-items: center;
+        justify-content: space-between; 
+        padding-top: 12vh; 
+        padding-bottom: 6vh; 
     }
 
-     .eyebrow-img { width: 180px; margin-bottom: 10px; }
-    
-    .names-img { 
-        /* CHANGE THIS LINE: Makes the names slightly smaller */
-        width: 65%; 
-        
-        /* CHANGE THIS LINE: Caps the maximum width */
-        max-width: 300px; 
-        
-        margin-bottom: 0; 
-    }
-    
-    /* This pushes the date to the very bottom of the screen */
-    .details-img { 
-        width: 90%; 
-        max-width: 300px; 
-        margin-top: auto; 
-    }
+    .monogram { position: relative; top: auto; left: auto; transform: none; width: 70px; margin-bottom: 0; }
+    .hero-bottom-group { position: relative; bottom: auto; left: auto; transform: none; width: 100%; display: flex; flex-direction: column; align-items: center; margin-top: auto; }
+    .eyebrow-img { width: 180px; margin-bottom: 10px; }
+    .names-img { width: 65%; max-width: 300px; margin-bottom: 0; }
+    .details-img { width: 90%; max-width: 300px; margin-top: 20px; }
 
     /* Welcome */
     .welcome-section { padding: 40px 15px; }
@@ -610,131 +428,30 @@ section {
     /* Details & Mobile Map */
     .details-section { padding: 40px 15px; }
     .timeline-container { display: none; } 
-    .mobile-map-timeline-wrapper { 
-        flex-direction: column; 
-        align-items: center; 
-        width: 100%;
-        margin-top: 20px;
-    }
+    .mobile-map-timeline-wrapper { flex-direction: column; align-items: center; width: 100%; margin-top: 20px; }
     .mobile-map-timeline-wrapper .map-btn { margin-bottom: 20px; font-size: 16px; padding: 10px 25px; }
-    .mobile-map-img { width: 100%; max-width: 400px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-    .mobile-timeline-img { width: 100%; max-width: 350px; height: auto; }
+    .mobile-map-img { width: 90%; max-width: 400px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    .mobile-timeline-img { width: 90%; max-width: 350px; height: auto; }
 
-        /* --- DRESS CODE (MOBILE) --- */
-    .dresscode-section { 
-        padding: 0; 
-    }
-    .desktop-dresscode { 
-        display: none !important; 
-    }
-    .mobile-dresscode-img {
-        display: block !important;
-        width: 100%;
-        height: auto;
-    }
+    /* Dress Code */
+    .dresscode-section { padding: 0; }
 
-      /* --- GIFTS & FAQ (MOBILE) --- */
-    .gifts-section { padding: 1; } /* Kept your existing gifts padding */
-    
-    .faq-section { 
-        padding: 1; /* Removes padding so the image goes edge-to-edge */
-    }
-
-    /* Swap the FAQ images */
-    .desktop-faq-img {
-        display: none !important;
-    }
-    
-    .mobile-faq-img {
-        display: block !important;
-        width: 100%;
-        height: auto;
-    }
-
-        /* --- RSVP SECTION (MOBILE) --- */
-    .rsvp-section {
-        justify-content: center; /* Centers the text and button vertically */
-        padding: 20px; 
-    }
-
-    
-
-    .rsvp-top-content {
-        margin-top: -50vh; /* Lifts it slightly above center like your target image */
-        margin-bottom: 0;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .rsvp-top-img {
-        width: 85%; 
-        max-width: 320px;
-        margin-bottom: 20px;
-    }
-
-    .rsvp-btn {
-        font-size: 16px;
-        padding: 10px 35px;
-    }
-
-        /* Pins the bottom text to the bottom right corner over the sleeve */
-    .rsvp-bottom-img {
-        position: absolute; 
-        left: 1%;
-        width: 130%;    /* INCREASED: Makes it bigger */
-        height: auto;
-        margin-top: 0;
-    }
-           /* --- GIFTS SECTION (MOBILE) --- */
-    .gifts-section {
-        padding: 40px 15px; 
-
-        background-size: 100%;
-    }
-
-    .gifts-card {
-        /* 1. Point to your new mobile card image */
-        background-image: url('images/mobile-gift-card.png'); /* Make sure this matches your exact file name! */
-        
-        /* 2. Stretch it to fit the text perfectly */
-        background-size: 100% 100%; 
-        background-position: center;
-        background-repeat: no-repeat;
-        
-        /* 3. Size it for the phone screen */
-        width: 100%;
-        max-width: 400px; 
-        padding: 20% 13%; 
-    }
-
+    /* Gifts */
+    .gifts-section { padding: 40px 15px; background-size: 100%; } /* Smaller pattern on mobile */
+    .gifts-card { background-image: url('images/mobile-gift-card.png'); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; width: 100%; max-width: 400px; padding: 20% 13%; }
     .gifts-seal-img { width: 55px; margin-bottom: 15px; }
+    .gifts-title-img { max-width: 90%; margin-bottom: 20px; }
+    .gifts-text-img { max-width: 100%; }
 
-    /* Swap the images */
-    .desktop-gifts-text { display: none !important; }
-    .mobile-gifts-text { display: block !important; }
+    /* FAQ */
+    .faq-section { padding: 1; }
 
-    /* Size the mobile text images */
-    .gifts-title-img { 
-        max-width: 90%; 
-        margin-bottom: 20px; 
-    }
-    .gifts-text-img { 
-        max-width: 100%; 
-    }
-        /* Swap the welcome text images */
-    .desktop-welcome-text {
-        display: none !important;
-    }
-    
-    .mobile-welcome-text {
-        display: block !important;
-        width: 80%;
-        height: auto;
-        margin: 0 auto;
-    }
-}
+    /* RSVP */
+    .rsvp-section { justify-content: center; padding: 20px; }
+    .rsvp-top-content { margin-top: -50vh; margin-bottom: 0; width: 100%; display: flex; flex-direction: column; align-items: center; }
+    .rsvp-top-img { width: 85%; max-width: 320px; margin-bottom: 20px; }
+    .rsvp-btn { font-size: 16px; padding: 10px 35px; }
+    .rsvp-bottom-img { position: absolute; left: 1%; width: 130%; height: auto; margin-top: 0; }
 }
 
 /* --- LAPTOP SCREEN HEIGHT ADJUSTMENTS (Do not change) --- */
