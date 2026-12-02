@@ -310,8 +310,8 @@ section {
 }
 
 .gifts-seal-img { width: 70px; height: auto; margin-bottom: 20px; filter: drop-shadow(0px 3px 5px rgba(0,0,0,0.2)); }
-.gifts-title-img { width: 100%; max-width: 450px; height: auto; margin-bottom: 30px; }
-.gifts-text-img { width: 100%; max-width: 650px; height: auto; }
+.gifts-title-img { width: 110%; height: auto; margin-bottom: 0px; }
+.gifts-text-img { width: 115%; height: auto; }
 
 /* --- FAQ SECTION (DESKTOP) --- */
 .faq-section {
